@@ -10,27 +10,39 @@
 
 **English** · [Deutsch](README.de.md)
 
-[Website](https://panoptrum.github.io/) · [Documentation](https://panoptrum.github.io/#docs) · [Compatibility](https://panoptrum.github.io/#compatibility) · [Roadmap](https://panoptrum.github.io/#roadmap)
+[Website](https://panoptrum.github.io/) · [Documentation](https://panoptrum.github.io/#docs) · [Compatibility](https://panoptrum.github.io/#compatibility) · [Measurements](https://panoptrum.github.io/#measurements) · [Roadmap](https://panoptrum.github.io/#roadmap)
 
 # Panoptrum
 
-How long until the first token? How much context fits in VRAM? Panoptrum is a toolkit in development for monitoring, analyzing, benchmarking and tuning local LLM inference on your own hardware.
+Why does the first token take so long when the rest of the answer streams smoothly? How much VRAM is left for a longer context? Panoptrum brings local LLM and hardware metrics together so you can see what changes when you switch quantization or adjust batch size.
 
 ## Two perspectives on local AI
 
 | [Panoptrum Desktop](https://panoptrum.github.io/#desktop) | [Panoptrum Deck](https://panoptrum.github.io/#deck) |
 | --- | --- |
-| <img src="assets/desktop.svg" width="510" alt="Desktop dashboard concept with simulated data"> | <img src="assets/deck.svg" width="510" alt="Stream Deck monitoring concept with simulated data"> |
-| A native Windows application built in Rust. Follow prefill, decode and hardware metrics over time, compare model configurations and estimate VRAM requirements for longer contexts. | A standalone Elgato Stream Deck plugin. Put token rates, GPU load, memory and alerts on physical keys. Pair readings such as prefill and decode, and tailor profiles and themes to your setup. |
+| [![Desktop dashboard with prefill, decode and GPU load](assets/desktop.svg)](https://panoptrum.github.io/#desktop) | [![Performance profile with 15 keys for inference, statistics and alerts](assets/deck.svg)](https://panoptrum.github.io/#deck) |
+| **Early development · 0.1.4-dev** | **0.2.24.0 live-tested · 0.2.25.0 in testing** |
+| Track token rates, context and hardware load in a native Windows app built with Rust. Compare runs and export time series. The gallery also previews planned optimization and quality tools. | Keep your editor in focus. One Elgato Stream Deck key switches between prefill and decode as the request progresses. A second can show both readings together. Alerts flag drops in performance. |
+| [Explore all eight Desktop views →](https://panoptrum.github.io/#desktop) | [Try five profiles and eight color palettes →](https://panoptrum.github.io/#deck) |
 
-*SVG design concepts with simulated data. Features and layouts may change.*
+*SVG concepts with sample data. The products have independent release schedules. The first [public installers](https://panoptrum.github.io/#downloads) are in preparation.*
+
+## How much does monitoring use?
+
+In a two-hour test with **Deck 0.2.24.0** and real local inference on llama.cpp, token counts matched the server after **120 of 120 requests**. The plugin process peaked at **80 MiB of resident memory** and used **29.58 seconds of CPU time**. The test used a simulated Stream Deck host.
+
+[Explore the memory trace, test setup and early Desktop measurements →](https://panoptrum.github.io/#measurements)
+
+## How Panoptrum works
+
+Your AI client talks directly to your inference server. Desktop and Deck each read available server metrics and sample local hardware independently. You can use either product on its own.
+
+<p align="center">
+  <img src="assets/architecture.svg" width="510" alt="The client exchanges requests and replies with the inference server. The server API and hardware sensors supply metrics to both Desktop and Deck.">
+</p>
 
 ## Ten backends tested with live inference
 
 llama.cpp · Ollama · LM Studio · Unsloth Studio · llama-swap · Strata Desktop · Jan · KoboldCpp · Lemonade · AnythingLLM Desktop
 
-The live tests used Panoptrum Deck **0.2.24.0**. Available readings vary by backend and settings. The [compatibility guide](https://panoptrum.github.io/#compatibility) lists the separate Desktop test status.
-
-## Development status
-
-Desktop and Deck work independently and have separate release schedules. Public installers are still in preparation. Follow the [roadmap](https://panoptrum.github.io/#roadmap) for the next milestones.
+These tests used **Deck 0.2.24.0**. Some backends report live token rates. Others expose only model or memory information. The [compatibility guide](https://panoptrum.github.io/#compatibility) lists Desktop results separately.
